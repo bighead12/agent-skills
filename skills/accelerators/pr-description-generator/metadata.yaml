@@ -1,0 +1,19 @@
+name: pr-description-generator
+version: "1.0.0"
+type: accelerator
+roles:
+  - Developer
+  - Architect
+description: Automatically generates comprehensive pull request descriptions from code changes
+triggers:
+  - When a PR is created
+  - When commits are pushed to existing PR
+actions:
+  - Analyze changed files
+  - Identify affected components
+  - Generate structured description
+  - Flag potential issues
+version_history:
+  - version: "1.0.0"
+    date: "2026-01-15"
+    changes: Initial release

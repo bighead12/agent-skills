@@ -1,0 +1,29 @@
+name: New Skill Request
+description: Template for requesting a new skill
+title: "[Skill Request] "
+labels: ["enhancement"]
+assignees: []
+
+## Skill Type
+- [ ] Accelerator
+- [ ] Guardrail
+
+## Applicable Roles
+- [ ] Architect
+- [ ] Developer
+- [ ] Tester
+- [ ] Business Analyst
+- [ ] Scrum Master
+- [ ] Project Manager
+
+## Skill Description
+What should this skill do?
+
+## Trigger Conditions
+When should this skill be activated?
+
+## Expected Actions
+What actions should it perform?
+
+## Examples
+Provide 1-2 usage examples

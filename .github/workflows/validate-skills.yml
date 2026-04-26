@@ -1,0 +1,114 @@
+name: Validate Skills
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'schemas/**'
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install validation tools
+        run: |
+          pip install pyyaml jsonschema yamllint
+
+      - name: Validate YAML syntax
+        run: |
+          yamllint -d relaxed skills/ || echo "YAML validation complete"
+
+      - name: Check for required files
+        run: |
+          python -c "
+          import os
+          import yaml
+          
+          errors = []
+          for root, dirs, files in os.walk('skills'):
+            if 'accelerators' in root or 'guardrails' in root:
+              for d in dirs:
+                skill_path = os.path.join(root, d)
+                if not os.path.exists(os.path.join(skill_path, 'skill.md')):
+                  errors.append(f'Missing skill.md in {skill_path}')
+                if not os.path.exists(os.path.join(skill_path, 'metadata.yaml')):
+                  errors.append(f'Missing metadata.yaml in {skill_path}')
+                elif os.path.exists(os.path.join(skill_path, 'metadata.yaml')):
+                  try:
+                    data = yaml.safe_load(open(os.path.join(skill_path, 'metadata.yaml')))
+                    required = ['name', 'version', 'type', 'roles', 'description']
+                    for field in required:
+                      if field not in data:
+                        errors.append(f'Missing {field} in {skill_path}/metadata.yaml')
+                    if data.get('type') == 'guardrail' and 'safety_level' not in data:
+                      errors.append(f'Missing safety_level in {skill_path}/metadata.yaml')
+                  except Exception as e:
+                    errors.append(f'YAML parse error in {skill_path}/metadata.yaml: {e}')
+          
+          if errors:
+            for e in errors:
+              print(f'ERROR: {e}')
+            exit(1)
+          print('All skills validated successfully')
+          "
+
+      - name: Validate schema
+        run: |
+          python -c "
+          import os
+          import yaml
+          from jsonschema import validate, ValidationError
+          
+          with open('schemas/metadata-schema.yaml') as f:
+            schema = yaml.safe_load(f)
+          
+          for root, dirs, files in os.walk('skills'):
+            if 'metadata.yaml' in files:
+              with open(os.path.join(root, 'metadata.yaml')) as f:
+                data = yaml.safe_load(f)
+              try:
+                validate(instance=data, schema=schema)
+              except ValidationError as e:
+                print(f'Validation error in {root}: {e.message}')
+                exit(1)
+          
+          print('Schema validation passed')
+          "
+
+  lint-markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check for duplicate skill names
+        run: |
+          python -c "
+          import os
+          import yaml
+          
+          names = []
+          for root, dirs, files in os.walk('skills'):
+            if 'metadata.yaml' in files:
+              with open(os.path.join(root, 'metadata.yaml')) as f:
+                data = yaml.safe_load(f)
+                if 'name' in data:
+                  names.append(data['name'])
+          
+          duplicates = [n for n in names if names.count(n) > 1]
+          if duplicates:
+            print(f'DUPLICATE SKILL NAMES: {set(duplicates)}')
+            exit(1)
+          print(f'Found {len(set(names))} unique skills')
+          "

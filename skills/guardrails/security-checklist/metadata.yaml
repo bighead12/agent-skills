@@ -1,0 +1,23 @@
+name: security-checklist
+version: "1.0.0"
+type: guardrail
+roles:
+  - Developer
+  - Architect
+  - Tester
+description: Ensures security best practices are validated before code reaches production
+triggers:
+  - New API endpoints created
+  - Authentication changes
+  - Data processing modifications
+  - Third-party integrations
+actions:
+  - Validate input handling
+  - Check for hardcoded secrets
+  - Verify authorization checks
+  - Log security review status
+safety_level: high
+version_history:
+  - version: "1.0.0"
+    date: "2026-01-15"
+    changes: Initial release

@@ -1,0 +1,43 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Agent Skill Documentation
+description: Schema for skill.md frontmatter
+type: object
+required:
+  - title
+  - version
+properties:
+  title:
+    type: string
+    description: Skill title
+  
+  version:
+    type: string
+    description: Skill version
+  
+  type:
+    type: string
+    enum:
+      - accelerator
+      - guardrail
+  
+  roles:
+    type: array
+    items:
+      type: string
+  
+  description:
+    type: string
+  
+  usage:
+    type: string
+    description: How to use this skill
+  
+  examples:
+    type: array
+    items:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string

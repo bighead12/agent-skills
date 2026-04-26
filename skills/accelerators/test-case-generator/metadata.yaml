@@ -1,0 +1,20 @@
+name: test-case-generator
+version: "1.0.0"
+type: accelerator
+roles:
+  - Tester
+  - Developer
+description: Generates test cases from requirements and user stories
+triggers:
+  - New user story created
+  - Before test planning
+  - During code review preparation
+actions:
+  - Parse requirements
+  - Identify test scenarios
+  - Generate edge cases
+  - Create test templates
+version_history:
+  - version: "1.0.0"
+    date: "2026-01-15"
+    changes: Initial release

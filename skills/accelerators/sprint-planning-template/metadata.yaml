@@ -1,0 +1,21 @@
+name: sprint-planning-template
+version: "1.0.0"
+type: accelerator
+roles:
+  - ScrumMaster
+  - ProjectManager
+  - BusinessAnalyst
+description: Structured sprint planning templates and checklists
+triggers:
+  - Sprint planning meeting scheduled
+  - Backlog refinement sessions
+  - Sprint retrospectives
+actions:
+  - Generate sprint planning outputs
+  - Calculate team capacity
+  - Facilitate estimation
+  - Document commitments
+version_history:
+  - version: "1.0.0"
+    date: "2026-01-15"
+    changes: Initial release

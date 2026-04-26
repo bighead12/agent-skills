@@ -1,0 +1,89 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Agent Skill Metadata
+description: Schema for skill metadata.yaml
+type: object
+required:
+  - name
+  - version
+  - type
+  - roles
+  - description
+properties:
+  name:
+    type: string
+    description: Unique skill identifier (lowercase, hyphenated)
+    pattern: "^[a-z][a-z0-9-]*$"
+    examples:
+      - code-review-checklist
+      - security-scan
+  
+  version:
+    type: string
+    description: Semantic version
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+    examples:
+      - "1.0.0"
+      - "0.1.0"
+  
+  type:
+    type: string
+    enum:
+      - accelerator
+      - guardrail
+    description: Skill category
+  
+  roles:
+    type: array
+    items:
+      type: string
+      enum:
+        - Architect
+        - Developer
+        - Tester
+        - BusinessAnalyst
+        - ScrumMaster
+        - ProjectManager
+    minItems: 1
+    description: Applicable roles
+  
+  description:
+    type: string
+    minLength: 10
+    maxLength: 200
+    description: Brief one-line description
+  
+  triggers:
+    type: array
+    items:
+      type: string
+    description: Conditions that activate this skill
+    examples:
+      - When a PR is created
+      - On code commit
+  
+  actions:
+    type: array
+    items:
+      type: string
+    description: Actions performed by this skill
+  
+  safety_level:
+    type: string
+    enum:
+      - low
+      - medium
+      - high
+    description: Required for guardrails - safety implications
+  
+  version_history:
+    type: array
+    items:
+      type: object
+      properties:
+        version:
+          type: string
+        date:
+          type: string
+          format: date
+        changes:
+          type: string
