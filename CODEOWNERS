@@ -1,0 +1,25 @@
+# Code Owners for Agent Skills
+
+# Default reviewers for skills without specific ownership
+* @bighead12
+
+# Accelerator skills - Developer focus
+skills/accelerators/ @Developer @bighead12
+
+# Guardrail skills - Security/Architect focus
+skills/guardrails/ @SecurityTeam @Architect @bighead12
+
+# Schema changes require review
+schemas/ @Architect @bighead12
+
+# CI/CD workflows
+.github/workflows/ @DevOps @bighead12
+
+# Documentation
+docs/ @TechnicalWriter @bighead12
+
+# Role-specific accelerators
+skills/accelerators/*-test-* @Tester @bighead12
+skills/accelerators/*-planning-* @ScrumMaster @ProjectManager @bighead12
+skills/accelerators/*-requirements-* @BusinessAnalyst @bighead12
+skills/accelerators/*-architecture-* @Architect @bighead12
